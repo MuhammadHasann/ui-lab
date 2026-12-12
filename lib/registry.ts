@@ -18,6 +18,7 @@ export type ItemMeta = {
 export type Item = {
   meta: ItemMeta;
   Component: ComponentType;
+  load: () => Promise<unknown>;
 };
 
 // Pass the import as a literal arrow function so each item gets its own chunk.
@@ -25,7 +26,7 @@ export function defineItem(
   meta: ItemMeta,
   load: () => Promise<{ default: ComponentType }>,
 ): Item {
-  return { meta, Component: dynamic(load) };
+  return { meta, Component: dynamic(load), load };
 }
 
 const entries: Item[] = [
