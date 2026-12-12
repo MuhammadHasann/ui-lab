@@ -1,0 +1,284 @@
+.ps-card {
+  box-shadow:
+    0 1px 2px rgba(26, 24, 20, 0.05),
+    0 24px 60px rgba(26, 24, 20, 0.1);
+}
+
+/* Hero */
+
+.ps-sky {
+  position: absolute;
+  left: -25%;
+  top: -25%;
+  width: 150%;
+  height: 150%;
+  background:
+    radial-gradient(45% 40% at 28% 30%, rgba(240, 188, 104, 0.7) 0%, rgba(240, 188, 104, 0.32) 45%, rgba(240, 188, 104, 0) 100%),
+    radial-gradient(42% 42% at 74% 32%, rgba(222, 132, 98, 0.48) 0%, rgba(222, 132, 98, 0.2) 50%, rgba(222, 132, 98, 0) 100%),
+    radial-gradient(50% 35% at 50% 55%, rgba(255, 251, 245, 0.95) 0%, rgba(255, 251, 245, 0) 100%),
+    linear-gradient(180deg, #f8e4c8 0%, #fbefe2 45%, #fffaf4 70%, #ffffff 100%);
+  animation: ps-sky-drift 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ps-hero-fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 90px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
+}
+
+.ps-glow {
+  position: absolute;
+  left: 40px;
+  top: 20px;
+  width: 280px;
+  height: 220px;
+  background: radial-gradient(closest-side, rgba(233, 180, 76, 0.3), rgba(233, 180, 76, 0.12) 55%, rgba(233, 180, 76, 0) 100%);
+}
+
+.ps-contact {
+  position: absolute;
+  left: 110px;
+  top: 178px;
+  width: 140px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(74, 49, 38, 0.22), rgba(74, 49, 38, 0));
+}
+
+/* Fan */
+
+.ps-fan {
+  position: absolute;
+  inset: 0;
+  transform: perspective(720px) rotateX(16deg);
+  transform-origin: 50% 82%;
+}
+
+.ps-chip {
+  position: absolute;
+  left: 144px;
+  top: 38px;
+  width: 72px;
+  display: block;
+  transform-origin: 50% 150%;
+}
+
+.ps-chip-body {
+  display: block;
+  box-sizing: border-box;
+  padding: 5px 5px 6px;
+  background: linear-gradient(180deg, #ffffff, #f8f5f0);
+  border-radius: 9px;
+  box-shadow:
+    0 1px 0 #ece6dc,
+    0 2px 0 #e2d9cb,
+    0 3px 0 #d6ccbb,
+    0 14px 24px rgba(26, 24, 20, 0.18);
+  transform-origin: 50% 150%;
+  animation: ps-sway 6.4s linear var(--sway-delay) infinite;
+}
+
+.ps-swatch {
+  position: relative;
+  display: block;
+  height: 112px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: linear-gradient(160deg, var(--base) 0%, var(--base) 55%, var(--shade) 100%);
+  box-shadow: inset 0 0 0 1px var(--rim);
+}
+
+.ps-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.1) 30%, rgba(255, 255, 255, 0) 42%);
+}
+
+/* Floating objects */
+
+.ps-bob {
+  display: block;
+  animation: ps-bob var(--t) linear infinite;
+}
+
+.ps-orb-far {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  filter: blur(1.6px);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.25) 18%, rgba(255, 255, 255, 0) 34%),
+    radial-gradient(circle at 55% 60%, #4a3126 45%, #2a1a13 100%);
+  box-shadow:
+    inset -2px -3px 5px rgba(0, 0, 0, 0.22),
+    0 3px 6px rgba(26, 24, 20, 0.18);
+}
+
+.ps-orb-near {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  filter: blur(3.6px);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.25) 18%, rgba(255, 255, 255, 0) 34%),
+    radial-gradient(circle at 55% 60%, #2a1b14 45%, #120a06 100%);
+  box-shadow:
+    inset -2px -3px 5px rgba(0, 0, 0, 0.25),
+    0 8px 14px rgba(26, 24, 20, 0.16);
+}
+
+/* Ripples. The mask fades them out before they reach the hero's edges. */
+
+.ps-ripples {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0, #000 30px),
+    linear-gradient(90deg, transparent 0, #000 30px, #000 calc(100% - 30px), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0, #000 30px),
+    linear-gradient(90deg, transparent 0, #000 30px, #000 calc(100% - 30px), transparent 100%);
+  mask-composite: intersect;
+}
+
+.ps-ring {
+  position: absolute;
+  left: 135px;
+  top: -1px;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow:
+    0 0 0 7px rgba(255, 255, 255, 0.85),
+    0 0 18px 10px rgba(255, 255, 255, 0.45);
+  filter: blur(2.5px);
+  animation: ps-ripple 1.5s cubic-bezier(0.2, 0.6, 0.3, 1) 1.5s both;
+}
+
+.ps-ring-2 {
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.7),
+    0 0 14px 6px rgba(255, 255, 255, 0.35);
+  filter: blur(2px);
+  animation-delay: 1.78s;
+  animation-duration: 1.6s;
+}
+
+/* Seal */
+
+.ps-liquid {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.9),
+    0 10px 22px rgba(120, 70, 30, 0.28);
+  animation: ps-wobble 4s ease-in-out 1.9s infinite;
+}
+
+.ps-flow {
+  position: absolute;
+  left: -50%;
+  top: -50%;
+  width: 200%;
+  height: 200%;
+  filter: blur(7px);
+  background: conic-gradient(from 0deg, #f3c27a, #f6efe3, #e79a73, #b8451f, #f0b65a, #fbe9d4, #f3c27a);
+  animation: ps-spin 6s linear infinite;
+  will-change: transform;
+}
+
+.ps-flow-b {
+  opacity: 0.5;
+  background: conic-gradient(from 140deg, #e79a73, #fbe9d4, #f0b65a, #b8451f, #f6efe3, #f3c27a, #e79a73);
+  animation: ps-spin 9s linear infinite reverse;
+}
+
+.ps-glass {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.35) 22%, rgba(255, 255, 255, 0) 42%),
+    radial-gradient(circle at 70% 85%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 30%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.7),
+    inset 0 -4px 8px rgba(120, 60, 20, 0.25);
+}
+
+.ps-tick {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: ps-draw 0.32s cubic-bezier(0.4, 0, 0.2, 1) 1.7s forwards;
+}
+
+/* Keyframes. Sine-like easing so the loops never stall at the ends. */
+
+@keyframes ps-sky-drift {
+  from { transform: translate(-4%, -2%) scale(1); }
+  to { transform: translate(4%, 2%) scale(1.06); }
+}
+
+@keyframes ps-sway {
+  0% { rotate: 0deg; animation-timing-function: cubic-bezier(0.39, 0.575, 0.565, 1); }
+  25% { rotate: 1.2deg; animation-timing-function: cubic-bezier(0.47, 0, 0.745, 0.715); }
+  50% { rotate: 0deg; animation-timing-function: cubic-bezier(0.39, 0.575, 0.565, 1); }
+  75% { rotate: -1.2deg; animation-timing-function: cubic-bezier(0.47, 0, 0.745, 0.715); }
+  100% { rotate: 0deg; }
+}
+
+@keyframes ps-bob {
+  0% { transform: translateY(0); animation-timing-function: cubic-bezier(0.39, 0.575, 0.565, 1); }
+  25% { transform: translateY(-4px); animation-timing-function: cubic-bezier(0.47, 0, 0.745, 0.715); }
+  50% { transform: translateY(0); animation-timing-function: cubic-bezier(0.39, 0.575, 0.565, 1); }
+  75% { transform: translateY(5px); animation-timing-function: cubic-bezier(0.47, 0, 0.745, 0.715); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes ps-ripple {
+  0% { opacity: 0; transform: scale(0.35); }
+  18% { opacity: 0.95; }
+  100% { opacity: 0; transform: scale(4.4); }
+}
+
+@keyframes ps-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ps-wobble {
+  0%, 100% { border-radius: 50%; }
+  33% { border-radius: 53% 47% 51% 49% / 48% 53% 47% 52%; }
+  66% { border-radius: 47% 53% 49% 51% / 52% 47% 53% 48%; }
+}
+
+@keyframes ps-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-sky,
+  .ps-chip-body,
+  .ps-bob,
+  .ps-liquid,
+  .ps-flow {
+    animation: none;
+  }
+
+  .ps-ring {
+    display: none;
+  }
+
+  .ps-tick {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

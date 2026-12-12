@@ -1,5 +1,6 @@
 import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
+import { meta as paletteSaved } from "@/lab/components/001-palette-saved/meta";
 
 export type Category = "components" | "blocks" | "landing" | "screens";
 
@@ -27,7 +28,9 @@ export function defineItem(
   return { meta, Component: dynamic(load) };
 }
 
-const entries: Item[] = [];
+const entries: Item[] = [
+  defineItem(paletteSaved, () => import("@/lab/components/001-palette-saved/palette-saved")),
+];
 
 export const items: Item[] = [...entries].sort(
   (a, b) => b.meta.number - a.meta.number,
