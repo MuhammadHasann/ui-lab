@@ -1,0 +1,42 @@
+import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
+
+export type Category = "components" | "blocks" | "landing" | "screens";
+
+export type ItemMeta = {
+  number: number;
+  slug: string;
+  title: string;
+  category: Category;
+  date: string;
+  colors: string[];
+  stage: { background: string };
+  tweet: string;
+};
+
+export type Item = {
+  meta: ItemMeta;
+  Component: ComponentType;
+};
+
+// Pass the import as a literal arrow function so each item gets its own chunk.
+export function defineItem(
+  meta: ItemMeta,
+  load: () => Promise<{ default: ComponentType }>,
+): Item {
+  return { meta, Component: dynamic(load) };
+}
+
+const entries: Item[] = [];
+
+export const items: Item[] = [...entries].sort(
+  (a, b) => b.meta.number - a.meta.number,
+);
+
+export function getItem(slug: string): Item | undefined {
+  return items.find((item) => item.meta.slug === slug);
+}
+
+export function nextNumber(): number {
+  return items.reduce((max, item) => Math.max(max, item.meta.number), 0) + 1;
+}
