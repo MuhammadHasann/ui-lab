@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="880" viewBox="0 0 440 440">
+  <title>Harbor at dawn</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f4c79f"/>
+      <stop offset="0.5" stop-color="#f9e2cc"/>
+      <stop offset="1" stop-color="#fcefe2"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="300" x2="0" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9fc6ce"/>
+      <stop offset="1" stop-color="#78a8b5"/>
+    </linearGradient>
+  </defs>
+  <rect width="440" height="300" fill="url(#sky)"/>
+  <circle cx="300" cy="168" r="44" fill="#f0995a"/>
+  <ellipse cx="110" cy="300" rx="210" ry="96" fill="#bccbb2"/>
+  <ellipse cx="350" cy="312" rx="220" ry="84" fill="#9fb696"/>
+  <rect y="300" width="440" height="140" fill="url(#sea)"/>
+  <rect y="299" width="440" height="2" fill="#ffffff" opacity="0.75"/>
+  <g fill="#f8c896" opacity="0.9">
+    <rect x="270" y="318" width="60" height="3" rx="1.5"/>
+    <rect x="282" y="334" width="36" height="3" rx="1.5"/>
+    <rect x="292" y="350" width="16" height="3" rx="1.5"/>
+  </g>
+  <rect x="138.5" y="270" width="3" height="66" fill="#3a4658"/>
+  <path d="M145 276L185 330H145Z" fill="#ffffff"/>
+  <path d="M137 290L112 330H137Z" fill="#ffffff"/>
+  <path d="M110 336H178L166 352H122Z" fill="#3a4658"/>
+</svg>

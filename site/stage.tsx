@@ -47,7 +47,7 @@ export default function Stage({ slug }: { slug: string }) {
         if (event.target === event.currentTarget) setRun(run + 1);
       }}
     >
-      {mounted && <Component key={run} />}
+      {mounted && <Component key={run} hold={hold === true} />}
     </div>
   );
 }
