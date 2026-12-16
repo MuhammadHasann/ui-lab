@@ -33,7 +33,7 @@
 }
 
 .hl-shimmer {
-  background: linear-gradient(90deg, #6b6458 0%, #d4cdc0 50%, #6b6458 100%) repeat-x;
+  background: linear-gradient(90deg, #6b6458 0%, #2a2622 50%, #6b6458 100%) repeat-x;
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;

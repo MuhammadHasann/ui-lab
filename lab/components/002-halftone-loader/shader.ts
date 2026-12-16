@@ -67,11 +67,18 @@ void main(){
   vec3 bg; vec3 col;
   if (uDark > 0.5) {
     bg = vec3(0.086);
-    col = bg + vec3(haze*0.16) + 0.85*(m0*vec3(1.0,0.2,0.25) + m1*vec3(0.25,1.0,0.35) + m2*vec3(0.35,0.38,1.0));
+    // the tint and backdrop ease out so the revealed dots carry the true image colours
+    vec3 cR = mix(vec3(1.0,0.2,0.25), vec3(1.0,0.0,0.0), uReveal);
+    vec3 cG = mix(vec3(0.25,1.0,0.35), vec3(0.0,1.0,0.0), uReveal);
+    vec3 cB = mix(vec3(0.35,0.38,1.0), vec3(0.0,0.0,1.0), uReveal);
+    float gain = mix(0.85, 1.0, uReveal);
+    vec3 base = bg * (1.0 - uReveal);
+    col = base + vec3(haze*0.16) + gain*(m0*cR + m1*cG + m2*cB);
   } else {
     bg = vec3(0.965,0.957,0.937);
-    col = bg*(1.0 - 0.1*haze);
-    col *= vec3(1.0 - 0.66*m0, 1.0 - 0.66*m1, 1.0 - 0.66*m2);
+    float ink = mix(0.66, 1.0, uReveal);
+    col = mix(bg, vec3(1.0), uReveal)*(1.0 - 0.1*haze);
+    col *= vec3(1.0 - ink*m0, 1.0 - ink*m1, 1.0 - ink*m2);
   }
   col = bg + (col - bg)*vig;
   col = mix(col, texture2D(uTex, coverUv(p/uSize)).rgb, uImage);

@@ -10,15 +10,25 @@ const READY_MS = 4600;
 // How long the finished image stays before the loader leaves.
 const LINGER_MS = 2300;
 
-function Run({ hold, onReplay }: { hold: boolean; onReplay: () => void }) {
+type DemoProps = {
+  hold?: boolean;
+  playing?: boolean;
+  onPrepared?: () => void;
+};
+
+type RunProps = Required<Pick<DemoProps, "hold" | "playing">> &
+  Pick<DemoProps, "onPrepared"> & { onReplay: () => void };
+
+function Run({ hold, playing, onPrepared, onReplay }: RunProps) {
   const [ready, setReady] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
+    if (!playing) return;
     const timer = setTimeout(() => setReady(true), READY_MS);
     return () => clearTimeout(timer);
-  }, []);
+  }, [playing]);
 
   useEffect(() => {
     if (!hold || !revealed) return;
@@ -30,12 +40,20 @@ function Run({ hold, onReplay }: { hold: boolean; onReplay: () => void }) {
 
   return (
     <motion.div
-      className="relative h-[474px] w-[440px] max-w-full"
+      // Motion leaves a trace of opacity behind, so force none while waiting.
+      className={`relative h-[474px] w-[440px] max-w-full ${playing ? "" : "opacity-0!"}`}
+      inert={!playing}
       initial={away}
-      animate={leaving ? away : { opacity: 1, y: 0, scale: 1 }}
+      animate={leaving || !playing ? away : { opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
     >
-      <HalftoneLoader src={image} ready={ready} onReveal={() => setRevealed(true)} />
+      <HalftoneLoader
+        src={image}
+        ready={ready}
+        paused={!playing}
+        onPrepared={onPrepared}
+        onReveal={() => setRevealed(true)}
+      />
       <button
         type="button"
         aria-label="Play again"
@@ -47,12 +65,23 @@ function Run({ hold, onReplay }: { hold: boolean; onReplay: () => void }) {
 }
 
 // With hold set, the loader leaves at the end so a recording finishes empty.
-export default function HalftoneLoaderDemo({ hold = false }: { hold?: boolean }) {
+// While not playing it is laid out and drawn, but invisible.
+export default function HalftoneLoaderDemo({
+  hold = false,
+  playing = true,
+  onPrepared,
+}: DemoProps) {
   const [run, setRun] = useState(0);
 
   return (
     <MotionConfig reducedMotion="user">
-      <Run key={run} hold={hold} onReplay={() => setRun((value) => value + 1)} />
+      <Run
+        key={run}
+        hold={hold}
+        playing={playing}
+        onPrepared={onPrepared}
+        onReplay={() => setRun((value) => value + 1)}
+      />
     </MotionConfig>
   );
 }

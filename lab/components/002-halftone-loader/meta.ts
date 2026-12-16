@@ -7,6 +7,6 @@ export const meta: ItemMeta = {
   category: "components",
   date: "2026-12-16",
   colors: ["#161616", "#f4c79f", "#f0995a", "#9fb696", "#78a8b5"],
-  stage: { background: "#efeeeb" },
+  stage: { background: "#efeeeb", warmUp: true },
   tweet: "",
 };

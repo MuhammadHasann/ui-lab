@@ -24,6 +24,10 @@ export type HalftoneLoaderProps = {
   padding?: number;
   speed?: number;
   minLoadingMs?: number;
+  // Sets up the field but holds the sequence until this is false.
+  paused?: boolean;
+  // Fires once the image is on the GPU and a first frame has been drawn.
+  onPrepared?: () => void;
   onReveal?: () => void;
   className?: string;
   style?: CSSProperties;
@@ -66,6 +70,8 @@ export default function HalftoneLoader({
   padding = 3,
   speed = 1,
   minLoadingMs = 2400,
+  paused = false,
+  onPrepared,
   onReveal,
   className = "",
   style,
@@ -91,6 +97,7 @@ export default function HalftoneLoader({
     speed,
     dark: theme === "dark",
     still,
+    paused,
   };
   const startField = useEffectEvent((node: HTMLCanvasElement) =>
     createField(node, options, () => setFlat(true)),
@@ -119,8 +126,9 @@ export default function HalftoneLoader({
       speed,
       dark: theme === "dark",
       still,
+      paused,
     });
-  }, [dotSize, radius, padding, speed, theme, still]);
+  }, [dotSize, radius, padding, speed, theme, still, paused]);
 
   useEffect(() => {
     if (!src) return;
@@ -133,23 +141,35 @@ export default function HalftoneLoader({
     };
   }, [src]);
 
+  const prepared = useEffectEvent(() => {
+    field.current?.flush();
+    onPrepared?.();
+  });
+
   useEffect(() => {
-    if (image) field.current?.setImage(image.element);
+    if (!image) return;
+    field.current?.setImage(image.element);
+    // Two frames, so the canvas has been laid out and drawn.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(prepared);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [image]);
 
   useEffect(() => {
+    if (paused) return;
     const timer = setTimeout(() => setWaited(true), minLoadingMs);
     return () => clearTimeout(timer);
-  }, [minLoadingMs]);
+  }, [minLoadingMs, paused]);
 
   useEffect(() => {
-    if (revealing) return;
+    if (paused || revealing) return;
     const timer = setInterval(
       () => setStep((value) => Math.min(value + 1, steps.length - 1)),
       STEP_MS,
     );
     return () => clearInterval(timer);
-  }, [revealing, steps.length]);
+  }, [paused, revealing, steps.length]);
 
   const finish = useEffectEvent(() => onReveal?.());
 

@@ -12,12 +12,18 @@ export type ItemMeta = {
   category: Category;
   date: string;
   colors: string[];
-  stage: { background: string };
+  // warmUp: mount the item out of sight before a recording starts.
+  stage: { background: string; warmUp?: boolean };
   tweet: string;
 };
 
 // What the gallery passes to an item. hold is set while recording.
-export type ItemProps = { hold?: boolean };
+// playing and onPrepared are only used by items that warm up.
+export type ItemProps = {
+  hold?: boolean;
+  playing?: boolean;
+  onPrepared?: () => void;
+};
 
 export type Item = {
   meta: ItemMeta;

@@ -14,6 +14,7 @@ const serverHold = () => null;
 export default function Stage({ slug }: { slug: string }) {
   const [run, setRun] = useState(0);
   const [ready, setReady] = useState(false);
+  const [prepared, setPrepared] = useState(false);
   const hold = useSyncExternalStore(subscribe, readHold, serverHold);
   const item = getItem(slug);
 
@@ -36,18 +37,28 @@ export default function Stage({ slug }: { slug: string }) {
 
   if (!item) return null;
   const { Component, meta } = item;
-  const mounted = hold === false || run > 0;
+  // A held item that warms up is mounted early and told to wait. Its key stays
+  // the same when it starts, so nothing it prepared is thrown away.
+  const warms = hold === true && meta.stage.warmUp === true;
+  const mounted = hold === false || run > 0 || warms;
 
   return (
     <div
-      data-ready={ready || undefined}
+      data-ready={(ready && (!warms || prepared)) || undefined}
       className="fixed inset-0 flex items-center justify-center overflow-hidden"
       style={{ background: meta.stage.background }}
       onClick={(event) => {
         if (event.target === event.currentTarget) setRun(run + 1);
       }}
     >
-      {mounted && <Component key={run} hold={hold === true} />}
+      {mounted && (
+        <Component
+          key={warms ? Math.max(run, 1) : run}
+          hold={hold === true}
+          playing={!warms || run > 0}
+          onPrepared={() => setPrepared(true)}
+        />
+      )}
     </div>
   );
 }

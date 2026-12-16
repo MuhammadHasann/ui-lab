@@ -8,12 +8,15 @@ export type FieldOptions = {
   dark: boolean;
   // Draw a single frame instead of animating.
   still: boolean;
+  // Draw, but hold the clock at the start.
+  paused: boolean;
 };
 
 export type Field = {
   update: (options: FieldOptions) => void;
   setImage: (image: HTMLImageElement) => void;
   reveal: () => void;
+  flush: () => void;
   destroy: () => void;
 };
 
@@ -144,6 +147,7 @@ export function createField(
     onScreen &&
     !document.hidden &&
     !options.still &&
+    !options.paused &&
     progress() < FIELD_SECONDS + IMAGE_SECONDS;
 
   function tick(now: number) {
@@ -207,6 +211,11 @@ export function createField(
     reveal() {
       revealedAt ??= performance.now();
       refresh();
+    },
+    flush() {
+      draw();
+      // Reading a pixel waits for the GPU, so any compile stall happens now.
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     },
     destroy() {
       cancelAnimationFrame(frame);
