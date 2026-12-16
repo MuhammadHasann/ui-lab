@@ -178,8 +178,8 @@ export default function HalftoneLoader({
     field.current?.reveal();
     // Without the field animation the image just crossfades in.
     const quick = still || flat;
-    const status = setTimeout(() => setDone(true), quick ? 0 : 1000);
-    const end = setTimeout(finish, quick ? 600 : 2000);
+    const status = setTimeout(() => setDone(true), quick ? 0 : 1100);
+    const end = setTimeout(finish, quick ? 600 : 1650);
     return () => {
       clearTimeout(status);
       clearTimeout(end);
@@ -192,34 +192,37 @@ export default function HalftoneLoader({
 
   return (
     <div
-      className={`hl flex h-full w-full flex-col gap-[14px] ${className}`}
+      className={`hl flex h-full w-full flex-col gap-(--hl-gap,14px) ${className}`}
       data-done={done || undefined}
       data-still={still || undefined}
       style={style}
     >
       <div
-        className="flex h-5 shrink-0 items-center gap-2 px-1 text-[14px] font-medium leading-5"
+        className="flex h-(--hl-row,20px) shrink-0 items-center gap-[calc(8px*var(--hl-icon-scale,1))] px-1 text-[length:var(--hl-text,14px)] font-medium leading-(--hl-row,20px)"
         aria-live="polite"
       >
-        <span className="relative block h-4 w-4 shrink-0" aria-hidden="true">
-          {done ? (
-            <svg className="hl-check" width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path
-                d="M3 8.5l3.25 3.25L13 4.75"
-                pathLength="1"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          ) : (
-            <>
-              <span className="hl-dot" />
-              <span className="hl-dot" />
-              <span className="hl-dot" />
-            </>
-          )}
+        <span className="relative block size-[calc(16px*var(--hl-icon-scale,1))] shrink-0" aria-hidden="true">
+          {/* Drawn at 16px and scaled, so the dot paths grow with the icon. */}
+          <span className="absolute left-0 top-0 block size-4 origin-top-left scale-(--hl-icon-scale,1)">
+            {done ? (
+              <svg className="hl-check" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M3 8.5l3.25 3.25L13 4.75"
+                  pathLength="1"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            ) : (
+              <>
+                <span className="hl-dot" />
+                <span className="hl-dot" />
+                <span className="hl-dot" />
+              </>
+            )}
+          </span>
         </span>
         <span className="grid min-w-0 flex-1">
           <AnimatePresence initial={false}>

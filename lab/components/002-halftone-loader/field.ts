@@ -22,7 +22,9 @@ export type Field = {
 
 const STILL_TIME = 2;
 const FIELD_SECONDS = 1.3;
-const IMAGE_SECONDS = 0.7;
+// The image starts fading in before the dots have finished forming.
+const IMAGE_DELAY = 0.85;
+const IMAGE_SECONDS = 0.8;
 
 const uniformNames = [
   "uSize", "uImgScale", "uImgOffset", "uTime", "uReveal", "uImage",
@@ -134,7 +136,7 @@ export function createField(
     gl.uniform2f(uniforms.uImgOffset, (1 - scaleX) / 2, (1 - scaleY) / 2);
     gl.uniform1f(uniforms.uTime, options.still ? STILL_TIME : time);
     gl.uniform1f(uniforms.uReveal, smoothstep(elapsed / FIELD_SECONDS));
-    gl.uniform1f(uniforms.uImage, smoothstep((elapsed - FIELD_SECONDS) / IMAGE_SECONDS));
+    gl.uniform1f(uniforms.uImage, smoothstep((elapsed - IMAGE_DELAY) / IMAGE_SECONDS));
     gl.uniform1f(uniforms.uDot, options.dotSize);
     gl.uniform1f(uniforms.uRadius, Math.min(options.radius, width / 2, height / 2));
     gl.uniform1f(uniforms.uPad, options.padding);
@@ -148,7 +150,7 @@ export function createField(
     !document.hidden &&
     !options.still &&
     !options.paused &&
-    progress() < FIELD_SECONDS + IMAGE_SECONDS;
+    progress() < Math.max(FIELD_SECONDS, IMAGE_DELAY + IMAGE_SECONDS);
 
   function tick(now: number) {
     frame = 0;
