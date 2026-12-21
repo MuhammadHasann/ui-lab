@@ -1,0 +1,63 @@
+.gt {
+  box-shadow:
+    0 1px 2px rgba(26, 24, 20, 0.05),
+    0 24px 50px rgba(26, 24, 20, 0.09);
+}
+
+.gt-blob {
+  background: var(--gt-color);
+}
+
+.gt-tab {
+  position: relative;
+  color: var(--gt-text);
+  transition: color 0.25s ease 0.12s;
+}
+
+.gt-tab[aria-selected="true"] {
+  color: var(--gt-active);
+}
+
+.gt-tab:focus-visible {
+  outline: 2px solid var(--gt-text);
+  outline-offset: 2px;
+}
+
+/* A still pill behind each tab, for reduced motion and before measuring. */
+.gt-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--gt-color);
+  opacity: 0;
+}
+
+.gt:not([data-measured]) .gt-tab[aria-selected="true"]::before {
+  opacity: 1;
+}
+
+/* Without the filter the droplets would show as loose dots. */
+@supports not (filter: url("#goo")) {
+  .gt-drop {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-goo {
+    display: none;
+  }
+
+  .gt-tab {
+    transition: color 0.2s ease;
+  }
+
+  .gt-tab::before {
+    transition: opacity 0.2s ease;
+  }
+
+  .gt-tab[aria-selected="true"]::before {
+    opacity: 1;
+  }
+}
