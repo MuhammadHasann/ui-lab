@@ -139,6 +139,18 @@ export default function GooeyTabs({
 
   const { height, text, padding } = sizes[size];
   const tab = layout?.tabs[index];
+  const pill = layout && tab && (
+    <span
+      className="gt-blob absolute top-0 h-(--gt-height) rounded-full"
+      style={{
+        left: tab.left,
+        right: layout.width - tab.left - tab.width,
+        transition: move.glide
+          ? `left ${move.forward ? TAIL : LEAD}s ${ease}, right ${move.forward ? LEAD : TAIL}s ${ease}`
+          : "none",
+      }}
+    />
+  );
 
   return (
     <div
@@ -163,45 +175,34 @@ export default function GooeyTabs({
             in="b"
             mode="matrix"
             values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -12"
-            result="goo"
           />
-          <feComposite in="SourceGraphic" in2="goo" operator="over" />
         </filter>
       </svg>
 
       <div className="relative flex w-full">
-        {layout && tab && (
-          <div
-            className="gt-goo pointer-events-none absolute inset-0"
-            style={{ filter: `url(#${filter})` }}
-            aria-hidden="true"
-          >
-            <span
-              className="gt-blob absolute top-0 h-(--gt-height) rounded-full"
-              style={{
-                left: tab.left,
-                right: layout.width - tab.left - tab.width,
-                transition: move.glide
-                  ? `left ${move.forward ? TAIL : LEAD}s ${ease}, right ${move.forward ? LEAD : TAIL}s ${ease}`
-                  : "none",
-              }}
-            />
-            {drops.map((drop) => {
-              const diameter = (drop.diameter * height) / sizes.md.height;
-              return (
-                <span
-                  key={drop.diameter}
-                  className="gt-blob gt-drop absolute rounded-full"
-                  style={{
-                    width: diameter,
-                    height: diameter,
-                    top: (height - diameter) / 2,
-                    left: tab.left + (tab.width - diameter) / 2,
-                    transition: move.glide ? `left ${drop.duration}s ${ease} ${drop.delay}s` : "none",
-                  }}
-                />
-              );
-            })}
+        {tab && (
+          <div className="gt-liquid pointer-events-none absolute inset-0" aria-hidden="true">
+            <div className="absolute inset-0" style={{ filter: `url(#${filter})` }}>
+              {pill}
+              {drops.map((drop) => {
+                const diameter = (drop.diameter * height) / sizes.md.height;
+                return (
+                  <span
+                    key={drop.diameter}
+                    className="gt-blob gt-drop absolute rounded-full"
+                    style={{
+                      width: diameter,
+                      height: diameter,
+                      top: (height - diameter) / 2,
+                      left: tab.left + (tab.width - diameter) / 2,
+                      transition: move.glide ? `left ${drop.duration}s ${ease} ${drop.delay}s` : "none",
+                    }}
+                  />
+                );
+              })}
+            </div>
+            {/* The filter rounds off the pill's ends, so a sharp copy covers it. */}
+            {pill}
           </div>
         )}
 
