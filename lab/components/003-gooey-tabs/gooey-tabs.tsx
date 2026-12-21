@@ -162,10 +162,10 @@ export default function GooeyTabs({
           <feColorMatrix
             in="b"
             mode="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -12"
             result="goo"
           />
-          <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+          <feComposite in="SourceGraphic" in2="goo" operator="over" />
         </filter>
       </svg>
 
