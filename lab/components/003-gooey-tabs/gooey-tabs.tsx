@@ -139,18 +139,23 @@ export default function GooeyTabs({
 
   const { height, text, padding } = sizes[size];
   const tab = layout?.tabs[index];
-  const pill = layout && tab && (
+  const edges = layout && tab && { left: tab.left, right: layout.width - tab.left - tab.width };
+  const leftTime = move.forward ? TAIL : LEAD;
+  const rightTime = move.forward ? LEAD : TAIL;
+  const glide = (property: string, seconds: number) =>
+    move.glide ? `${property} ${seconds}s ${ease}` : "none";
+  const pill = edges && (
     <span
       className="gt-blob absolute top-0 h-(--gt-height) rounded-full"
       style={{
-        left: tab.left,
-        right: layout.width - tab.left - tab.width,
-        transition: move.glide
-          ? `left ${move.forward ? TAIL : LEAD}s ${ease}, right ${move.forward ? LEAD : TAIL}s ${ease}`
-          : "none",
+        ...edges,
+        transition: move.glide ? `${glide("left", leftTime)}, ${glide("right", rightTime)}` : "none",
       }}
     />
   );
+  const round = `round ${height / 2}px`;
+  // Shared by the buttons and their copy, so the two sets of labels line up.
+  const cell = "h-(--gt-height) flex-[1_0_auto] whitespace-nowrap px-(--gt-pad) font-medium";
 
   return (
     <div
@@ -219,13 +224,39 @@ export default function GooeyTabs({
                 aria-controls={id && active ? `${id}-panel-${item.id}` : undefined}
                 tabIndex={active || (index < 0 && i === 0) ? 0 : -1}
                 onClick={() => select(item.id)}
-                className="gt-tab h-(--gt-height) flex-[1_0_auto] cursor-pointer whitespace-nowrap rounded-full border-0 bg-transparent px-(--gt-pad) font-medium"
+                className={`gt-tab cursor-pointer rounded-full border-0 bg-transparent ${cell}`}
               >
                 <span className="relative">{item.label}</span>
               </button>
             );
           })}
         </div>
+
+        {/* One clip per edge, so each can have its own timing. They overlap in the pill's shape. */}
+        {edges && (
+          <div
+            className="gt-ink pointer-events-none absolute inset-0 select-none"
+            aria-hidden="true"
+            style={{
+              clipPath: `inset(0 0 0 ${edges.left}px ${round})`,
+              transition: glide("clip-path", leftTime),
+            }}
+          >
+            <div
+              className="gt-ink flex"
+              style={{
+                clipPath: `inset(0 ${edges.right}px 0 0 ${round})`,
+                transition: glide("clip-path", rightTime),
+              }}
+            >
+              {items.map((item) => (
+                <span key={item.id} className={`flex items-center justify-center ${cell}`}>
+                  {item.label}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

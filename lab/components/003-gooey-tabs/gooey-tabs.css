@@ -11,10 +11,9 @@
 .gt-tab {
   position: relative;
   color: var(--gt-text);
-  transition: color 0.25s ease 0.12s;
 }
 
-.gt-tab[aria-selected="true"] {
+.gt-ink {
   color: var(--gt-active);
 }
 
@@ -33,6 +32,10 @@
   opacity: 0;
 }
 
+.gt:not([data-measured]) .gt-tab[aria-selected="true"] {
+  color: var(--gt-active);
+}
+
 .gt:not([data-measured]) .gt-tab[aria-selected="true"]::before {
   opacity: 1;
 }
@@ -49,8 +52,9 @@
     display: none;
   }
 
-  .gt-tab {
-    transition: color 0.2s ease;
+  /* Overrides the inline transitions on the label copy. */
+  .gt-ink {
+    transition: none !important;
   }
 
   .gt-tab::before {
