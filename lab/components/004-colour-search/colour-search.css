@@ -1,0 +1,36 @@
+.lus-row {
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.3s ease;
+}
+
+.lus-name {
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lus-band {
+  transition:
+    width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.3s ease;
+}
+
+.lus-dim {
+  color: #8f877a;
+  transition: color 0.2s ease;
+}
+
+.lus-row:hover .lus-dim,
+.lus-row[data-active] .lus-dim {
+  color: #1a1814;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lus-row {
+    transition: opacity 0.2s ease;
+  }
+
+  .lus-name,
+  .lus-band {
+    transition: none;
+  }
+}

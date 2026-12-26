@@ -3,6 +3,7 @@ import type { ComponentType } from "react";
 import { meta as paletteSaved } from "@/lab/components/001-palette-saved/meta";
 import { meta as halftoneLoader } from "@/lab/components/002-halftone-loader/meta";
 import { meta as gooeyTabs } from "@/lab/components/003-gooey-tabs/meta";
+import { meta as colourSearch } from "@/lab/components/004-colour-search/meta";
 
 export type Category = "components" | "blocks" | "landing" | "screens";
 
@@ -44,6 +45,7 @@ const entries: Item[] = [
   defineItem(paletteSaved, () => import("@/lab/components/001-palette-saved/palette-saved")),
   defineItem(halftoneLoader, () => import("@/lab/components/002-halftone-loader/demo")),
   defineItem(gooeyTabs, () => import("@/lab/components/003-gooey-tabs/demo")),
+  defineItem(colourSearch, () => import("@/lab/components/004-colour-search/demo")),
 ];
 
 export const items: Item[] = [...entries].sort(
